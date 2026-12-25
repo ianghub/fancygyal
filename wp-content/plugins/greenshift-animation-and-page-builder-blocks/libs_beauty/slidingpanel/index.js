@@ -235,19 +235,22 @@ function GSPBSlidingPanelInit(documentobj = document){
 GSPBSlidingPanelInit();
 document.addEventListener('keydown', function(event){
 	if(event.key === "Escape"){
-		let panels = document.querySelectorAll('.gspb_slidingPanel');
-        if(panels.length){
-            panels.forEach(element => {
-                let paneltype = element.parentNode.dataset.paneltype;
-                element.classList.remove('active');
-                GSPBtoggleBgScroll(paneltype);
-            });
+		// Only close panels that are actually open; never touch body scroll otherwise.
+		let panels = document.querySelectorAll('.gspb_slidingPanel.active');
+        if(!panels.length) return;
+        let unlockScroll = false;
+        panels.forEach(element => {
+            let paneltype = element.parentNode.dataset.paneltype;
+            element.classList.remove('active');
+            if(paneltype!='block' && paneltype != 'modal'){
+                unlockScroll = true;
+            }
+        });
+        if(unlockScroll){
+            document.body.classList.remove('scrollhidden');
         }
-        let btns = document.querySelectorAll('.clickWrapNode');
-        if(btns.length){
-            btns.forEach(element => {
-                element.classList.remove('panelactive');
-            });
-        }
+        document.querySelectorAll('.gspb_button_wrapper.panelactive').forEach(element => {
+            element.classList.remove('panelactive');
+        });
 	}
 });

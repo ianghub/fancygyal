@@ -33,7 +33,7 @@
 	left: 20px;
 	width: 200px;
 	height: 200px;
-	background: transparent url(/fancygyal/wp-includes/js/crop/castle.jpg) no-repeat  -210px -110px;
+	background: transparent url(castle.jpg) no-repeat  -210px -110px;
 	*/
 	cursor: move;
 	z-index: 2;

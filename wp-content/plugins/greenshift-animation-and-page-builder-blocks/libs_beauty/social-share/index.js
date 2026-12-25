@@ -1,5 +1,14 @@
 "use strict";
 
+// data-href can be rewritten in the page (interaction layers, other scripts, post markup), so only share URLs are opened.
+function GSisShareURL(href) {
+    try {
+        return ['http:', 'https:', 'mailto:', 'whatsapp:'].includes(new URL(href, document.baseURI).protocol);
+    } catch (error) {
+        return false;
+    }
+}
+
 document.addEventListener("click", (e) => {
     let shareLink = (e.target.classList.contains('gs-share-link')) ? e.target : e.target.closest('.gs-share-link');
     if (shareLink) {
@@ -11,7 +20,7 @@ document.addEventListener("click", (e) => {
             GSwriteClipboardText(href);
             let snackID = shareLink.getAttribute("data-snackbar");
             GSshowSnackbar(snackID);
-        } else {
+        } else if (href && GSisShareURL(href)) {
             let width = service === "pinterest" ? 750 : 650,
                 height = service === "twitter" || service === "linkedin" ? 500 : service === "pinterest" ? 320 : 300,
                 top = (screen.height / 2) - height / 2,
